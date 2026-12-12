@@ -1,26 +1,581 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------ */
+/*  Design tokens — phosphor green & black space palette                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-void: #020302;
+  --color-space: #070a07;
+
+  /* Neon / phosphor green scale — 500 is the signature color */
+  --color-neon-50: #eefcea;
+  --color-neon-100: #dafad0;
+  --color-neon-200: #b6f5a8;
+  --color-neon-300: #8bef77;
+  --color-neon-400: #63e84a;
+  --color-neon-500: #40e01f;
+  --color-neon-600: #2fb817;
+  --color-neon-700: #238f12;
+  --color-neon-800: #18680d;
+  --color-neon-900: #0f430a;
+
+  /* Coral accent — used sparingly to break the green */
+  --color-accent-200: #ffc2cd;
+  --color-accent-300: #ff8fa3;
+  --color-accent-400: #ff6b85;
+  --color-accent-500: #ff4d6d;
+  --color-accent-600: #e0284b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--body-font);
+  --font-display: var(--display-font);
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --body-font: var(--font-inter), system-ui, sans-serif;
+  --display-font: var(--font-space), var(--font-inter), system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+html[lang="ar"] {
+  --body-font: var(--font-cairo), system-ui, sans-serif;
+  --display-font: var(--font-cairo), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-void);
+  color: #e4e4e7;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #40e01f;
+  color: #020302;
+}
+
+:focus-visible {
+  outline: 2px solid #63e84a;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Space background fallback (shows before / without WebGL)           */
+/* ------------------------------------------------------------------ */
+
+.space-scene {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgb(18 114 10 / 0.25), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 10% 80%, rgb(47 184 23 / 0.18), transparent 70%),
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 60%, #dafad0, transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 40%, #b6f5a8, transparent),
+    var(--color-void);
+}
+
+.space-scene canvas {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.space-scene[data-ready="true"] canvas {
+  opacity: 1;
+}
+
+/* Decorations (orbits, radar) must never widen the page on phones */
+main {
+  overflow-x: clip;
+}
+
+/* Dark veil so text stays readable over the 3D scene */
+main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, rgb(2 3 2 / 0.35) 60%, rgb(2 3 2 / 0.6) 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components                                                         */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .glass {
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background: linear-gradient(160deg, rgb(64 224 31 / 0.07), rgb(7 10 7 / 0.55) 45%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .glass-hover {
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .glass-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgb(255 77 109 / 0.4);
+    box-shadow:
+      0 20px 60px -24px rgb(64 224 31 / 0.45),
+      0 0 40px -20px rgb(255 77 109 / 0.5);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    padding: 0.85rem 1.6rem;
+    font-weight: 700;
+    color: #020302;
+    background: linear-gradient(135deg, #8bef77, #40e01f 55%, #2fb817);
+    box-shadow:
+      0 0 0 1px rgb(238 252 234 / 0.35) inset,
+      0 10px 36px -14px rgb(64 224 31 / 0.55);
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px rgb(182 245 168 / 0.45) inset,
+      0 14px 44px -10px rgb(64 224 31 / 0.7);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    padding: 0.85rem 1.6rem;
+    font-weight: 600;
+    color: #ffc2cd;
+    border: 1px solid rgb(255 77 109 / 0.45);
+    background: rgb(2 3 2 / 0.35);
+    backdrop-filter: blur(6px);
+    transition:
+      border-color 0.3s,
+      background 0.3s;
+  }
+  .btn-ghost:hover {
+    border-color: rgb(255 77 109 / 0.85);
+    background: rgb(255 77 109 / 0.12);
+  }
+
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    color: #d4d4d8;
+    transition: color 0.2s;
+  }
+  .link-chip:hover {
+    color: #ff8fa3;
+  }
+
+  .text-glow {
+    background: linear-gradient(120deg, #ffffff 10%, #b6f5a8 40%, #40e01f 68%, #ff4d6d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* room for Arabic descenders so the gradient doesn't clip them */
+    padding-block: 0.08em 0.18em;
+    filter: drop-shadow(0 0 24px rgb(64 224 31 / 0.22));
+  }
+
+  /* Coral (secondary color) gradient text — used for the hero name */
+  .text-glow-accent {
+    background: linear-gradient(120deg, #ffc2cd 5%, #ff6b85 45%, #ff4d6d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 22px rgb(255 77 109 / 0.3));
+    padding-block: 0.08em 0.18em;
+  }
+
+  /* ---------- Flight path & stations ---------- */
+  .trajectory {
+    background: repeating-linear-gradient(to bottom, rgb(64 224 31 / 0.5) 0 6px, transparent 6px 14px);
+    box-shadow: 0 0 8px rgb(64 224 31 / 0.25);
+  }
+  .station-node {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #b6f5a8;
+    background: var(--color-void);
+    border: 1px solid rgb(99 232 74 / 0.55);
+    box-shadow:
+      0 0 0 5px var(--color-void),
+      0 0 24px -2px rgb(64 224 31 / 0.55);
+  }
+  .station-node::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 77 109 / 0.45);
+    animation: beacon 2.6s ease-out infinite;
+  }
+
+  .blink {
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  .scanlines {
+    background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 4px);
+  }
+
+  /* ---------- About: fuel gauges ---------- */
+  .gauge-track {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.08);
+    stroke-width: 6;
+  }
+  .gauge-fill {
+    fill: none;
+    stroke: #40e01f;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--fill, 1) * 100);
+    filter: drop-shadow(0 0 4px rgb(64 224 31 / 0.6));
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+  }
+  .reveal:not([data-visible="true"]) .gauge-fill {
+    stroke-dashoffset: 100;
+  }
+
+  /* ---------- Skills: orbital systems ---------- */
+  .orbit-system {
+    position: relative;
+    /* leave room on phones for the skill chips that orbit outside the ring */
+    width: min(100% - 5.5rem, 260px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  @media (min-width: 640px) {
+    .orbit-system {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 8%;
+    border-radius: 9999px;
+    border: 1px dashed rgb(255 77 109 / 0.35);
+  }
+  .orbit-ring--inner {
+    inset: 22%;
+    border-style: solid;
+    border-color: rgb(255 77 109 / 0.18);
+  }
+  .orbit-core {
+    position: absolute;
+    inset: 27%;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, rgb(64 224 31 / 0.35), rgb(7 10 7 / 0.92) 65%);
+    border: 1px solid rgb(99 232 74 / 0.4);
+    box-shadow:
+      0 0 40px -8px rgb(64 224 31 / 0.55),
+      inset 0 0 20px rgb(0 0 0 / 0.6);
+  }
+  .orbit-track {
+    position: absolute;
+    inset: 0;
+  }
+  /* Each chip is moved around the ring by animating its own angle (no nested rotations) */
+  .orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    --a: calc(var(--start, 0deg) + var(--orbit-a));
+    transform: rotate(var(--a)) translateY(-42cqw) rotate(calc(-1 * var(--a)));
+    animation: orbit-angle var(--speed, 40s) linear infinite;
+  }
+  .orbit-chip {
+    position: absolute;
+    /* explicit insets: in RTL an auto-positioned chip would hang off to the left */
+    left: 0;
+    top: 0;
+    display: block;
+    white-space: nowrap;
+    translate: -50% -50%;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 107 133 / 0.4);
+    background: rgb(2 3 2 / 0.88);
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    color: #ffc2cd;
+    box-shadow: 0 0 14px -6px rgb(255 77 109 / 0.7);
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .orbit-chip:hover {
+    border-color: rgb(64 224 31 / 0.75);
+    color: #fff;
+  }
+  .orbit-system:hover .orbit-item {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Projects: star map ---------- */
+  .star-map {
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+      radial-gradient(1px 1px at 33% 52%, #dafad0, transparent),
+      radial-gradient(1px 1px at 61% 12%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 88% 40%, #ffc2cd, transparent),
+      radial-gradient(1px 1px at 52% 88%, #fff, transparent),
+      radial-gradient(1px 1px at 6% 58%, #b6f5a8, transparent),
+      radial-gradient(ellipse at 50% 50%, rgb(24 104 13 / 0.16), transparent 70%);
+  }
+  .map-float {
+    animation: float 7s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+  .planet-target {
+    position: absolute;
+    inset: -14px;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 77 109 / 0.7);
+    box-shadow: 0 0 18px -4px rgb(255 77 109 / 0.7);
+  }
+  .planet-target::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    border: 1px dashed rgb(255 77 109 / 0.45);
+    animation: orbit-spin 12s linear infinite;
+  }
+  .panel-in {
+    animation: panel-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* ---------- Journey: mission patches ---------- */
+  .mission-patch {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    color: #b6f5a8;
+    background: radial-gradient(circle at 35% 30%, rgb(64 224 31 / 0.25), rgb(2 3 2) 70%);
+    border: 1px solid rgb(99 232 74 / 0.45);
+    box-shadow:
+      0 0 0 4px rgb(2 3 2),
+      0 0 0 5px rgb(255 77 109 / 0.3);
+  }
+
+  /* ---------- Contact: radar ---------- */
+  .radar {
+    width: 560px;
+    height: 560px;
+    translate: -50% -50%;
+  }
+  .radar span {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px solid rgb(64 224 31 / 0.35);
+    opacity: 0;
+    animation: radar 4.5s ease-out infinite;
+  }
+  .radar span:nth-child(2) {
+    animation-delay: 1.5s;
+    border-color: rgb(255 77 109 / 0.3);
+  }
+  .radar span:nth-child(3) {
+    animation-delay: 3s;
+  }
+  .radar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: conic-gradient(from 0deg, rgb(64 224 31 / 0.07), transparent 16%);
+    animation: orbit-spin 7s linear infinite;
+  }
+
+  .scroll-dot {
+    animation: scroll-dot 2s ease-in-out infinite;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-in {
+  opacity: 0;
+  animation: hero-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@property --orbit-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes orbit-angle {
+  to {
+    --orbit-a: 360deg;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes beacon {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes radar {
+  0% {
+    transform: scale(0.12);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hero-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  .scroll-dot,
+  .animate-ping,
+  .station-node::after,
+  .blink,
+  .orbit-item,
+  .map-float,
+  .planet-target::after,
+  .panel-in,
+  .radar::before {
+    animation: none;
+  }
+  .radar span {
+    animation: none;
+    opacity: 0.25;
+  }
+  .radar span:nth-child(1) {
+    transform: scale(0.4);
+  }
+  .radar span:nth-child(2) {
+    transform: scale(0.7);
+  }
+  .gauge-fill {
+    transition: none;
+  }
 }
