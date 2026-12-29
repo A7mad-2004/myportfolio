@@ -87,17 +87,15 @@ export const en: Dictionary = {
         description:
           "A complete e-commerce platform with product search, a cart, secure checkout and an admin dashboard for managing orders.",
         tags: ["Laravel", "MySQL", "Rast API", "Auth", "Elquant"],
-        live: profile.placeholderLink,
-        code: profile.github,
+        live: "https://www.urbanfit.art/User/landing",
         planet: ["#8bef77", "#0f430a"],
       },
       {
         title: "UrbanFit Store",
         description:
-          "A real-time chat app with rooms, typing indicators and online status, built on WebSockets.",
+         "The frontend for the UrbanFit e-commerce store, built with Next.js and connected to a Laravel API.",
         tags: ["React", "Next.js", "API", "Proxi"],
-        live: profile.placeholderLink,
-        code: profile.github,
+        live: "https://www.urbanfit.art/User/landing",
         planet: ["#40e01f", "#18680d"],
       },
       {
@@ -107,6 +105,15 @@ export const en: Dictionary = {
         live: profile.placeholderLink,
         code: profile.github,
         planet: ["#b6f5a8", "#238f12"],
+      },
+      {
+        title: "Telegram UI Clone",
+        description:
+          "A mobile app that recreates the Telegram interface, built with React Native and TypeScript.",
+        tags: ["React Native", "TypeScript", "Mobile App"],
+        live: "", // ✏️ Put the live demo link here (button stays hidden while empty)
+        code: "", // ✏️ Put the source code link here (button stays hidden while empty)
+        planet: ["#7df0c0", "#0b4a38"],
       },
     ],
   },

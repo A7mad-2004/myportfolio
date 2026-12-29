@@ -88,16 +88,13 @@ export const ar: Dictionary = {
           "منصّة تجارة إلكترونية كاملة فيها بحث عن المنتجات، سلة، دفع آمن، ولوحة تحكم لإدارة الطلبات.",
         tags: ["Laravel", "MySQL", "Rast API", "Auth", 'Elquant'],
         live: profile.placeholderLink,
-        code: profile.github,
         planet: ["#8bef77", "#0f430a"],
       },
       {
         title: "UrbanFit Store",
-        description:
-          "تطبيق محادثة لحظي فيه غرف، مؤشر الكتابة، وحالة الاتصال، مبني على WebSockets.",
+        description:"الواجهة الأمامية لمتجر UrbanFit الإلكتروني لبيع الملابس، مبنية باستخدام Next.js ومتصلة بواجهة برمجية (API) من Laravel.",
         tags: ["React", "Next.js", "API", "Proxi"],
-        live: profile.placeholderLink,
-        code: profile.github,
+        live: "https://www.urbanfit.art/User/landing",
         planet: ["#40e01f", "#18680d"],
       },
       {
@@ -105,9 +102,16 @@ export const ar: Dictionary = {
         description:
           "برنامج لادارة المصروفات الشهرية والمشتريات والدخل  ",
         tags: ["Laravel", "Blade", "Elquant", "Auth"],
-        live: profile.placeholderLink,
-        code: profile.github,
+        code: "https://github.com/A7mad-2004/Expense-Management",
         planet: ["#b6f5a8", "#238f12"],
+      },
+      {
+        title: "واجهات Telegram",
+        description:
+          "تطبيق موبايل يحاكي واجهات تيليجرام، مبني باستخدام React Native وTypeScript.",
+        tags: ["React Native", "TypeScript", "Mobile App"],
+        live: "", // ✏️ حط رابط العرض المباشر هون (الزر مخفي طالما الخانة فاضية)
+        planet: ["#7df0c0", "#0b4a38"],
       },
     ],
   },
