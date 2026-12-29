@@ -52,7 +52,6 @@ export type Dictionary = {
     signal: string;
   };
   hero: {
-    status: string;
     greeting: string;
     name: string;
     role: string;

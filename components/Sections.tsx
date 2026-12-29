@@ -64,15 +64,7 @@ export function Hero({ hero }: { hero: Dictionary["hero"] }) {
     <section id="top" className="relative flex min-h-svh items-center pt-16">
       <div className={container}>
         <div className="max-w-2xl max-[700px]:pb-[28vh]">
-          <p className="hero-in inline-flex items-center gap-2.5 rounded-full border border-neon-400/25 bg-neon-500/10 px-4 py-1.5 text-sm text-neon-200 backdrop-blur-sm">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-neon-400 opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-neon-300" />
-            </span>
-            {hero.status}
-          </p>
-
-          <h1 className="mt-8">
+          <h1>
             <span className="hero-in block text-lg text-zinc-400 sm:text-xl" style={{ "--d": "120ms" } as CSSProperties}>
               {hero.greeting}
             </span>

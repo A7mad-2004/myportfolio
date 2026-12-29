@@ -31,7 +31,6 @@ export const ar: Dictionary = {
     signal: "القناة مفتوحة — بانتظار إشارتك",
   },
   hero: {
-    status: "متاح لمهمات جديدة",
     greeting: "مرحباً أيها الكون — أنا",
     name: "أحمد قوصة",
     role: "مطوّر Full-stack",
@@ -87,7 +86,7 @@ export const ar: Dictionary = {
         description:
           "منصّة تجارة إلكترونية كاملة فيها بحث عن المنتجات، سلة، دفع آمن، ولوحة تحكم لإدارة الطلبات.",
         tags: ["Laravel", "MySQL", "Rast API", "Auth", 'Elquant'],
-        live: profile.placeholderLink,
+        live: "https://www.urbanfit.art/User/landing",
         planet: ["#8bef77", "#0f430a"],
       },
       {

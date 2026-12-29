@@ -31,7 +31,6 @@ export const en: Dictionary = {
     signal: "Channel open — awaiting your signal",
   },
   hero: {
-    status: "Available for new missions",
     greeting: "Hello, universe — I'm",
     name: "Ahmad Qosa",
     role: "Full-stack Developer",
@@ -102,8 +101,7 @@ export const en: Dictionary = {
         title: "Income Managment",
         description: "An app for managing monthly expenses, purchases and income.",
         tags: ["Laravel", "Blade", "Elquant", "Auth"],
-        live: profile.placeholderLink,
-        code: profile.github,
+        code: "https://github.com/A7mad-2004/Expense-Management",
         planet: ["#b6f5a8", "#238f12"],
       },
       {
