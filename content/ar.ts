@@ -109,7 +109,7 @@ export const ar: Dictionary = {
         description:
           "تطبيق موبايل يحاكي واجهات تيليجرام، مبني باستخدام React Native وTypeScript.",
         tags: ["React Native", "TypeScript", "Mobile App"],
-        live: "", // ✏️ حط رابط العرض المباشر هون (الزر مخفي طالما الخانة فاضية)
+        live: "https://chat-app-screens.netlify.app/preview.html", 
         planet: ["#7df0c0", "#0b4a38"],
       },
     ],
@@ -121,7 +121,7 @@ export const ar: Dictionary = {
     educationLabel: "تعليم",
     items: [
       {
-        period: "2024 — الآن",
+        period: "2025 — الآن",
         title: "مطوّر Full-stack",
         place: "عمل حر",
         description:
@@ -130,7 +130,7 @@ export const ar: Dictionary = {
       },
       
       {
-        period: "2020 — 2024",
+        period: "2026",
         title: "بكالوريوس تكنولوجيا المعلومات - حوسبة الويب",
         place: "الجامعة الاسلامية - غزة",
         description:

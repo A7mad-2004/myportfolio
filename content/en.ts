@@ -109,8 +109,8 @@ export const en: Dictionary = {
         description:
           "A mobile app that recreates the Telegram interface, built with React Native and TypeScript.",
         tags: ["React Native", "TypeScript", "Mobile App"],
-        live: "", // ✏️ Put the live demo link here (button stays hidden while empty)
-        code: "", // ✏️ Put the source code link here (button stays hidden while empty)
+        live: "https://chat-app-screens.netlify.app/preview.html", 
+        
         planet: ["#7df0c0", "#0b4a38"],
       },
     ],
@@ -122,7 +122,7 @@ export const en: Dictionary = {
     educationLabel: "Education",
     items: [
       {
-        period: "2024 — Present",
+        period: "2025 — Present",
         title: "Full-stack Developer",
         place: "Freelance",
         description:
@@ -130,7 +130,7 @@ export const en: Dictionary = {
         kind: "work",
       },
       {
-        period: "2020 — 2024",
+        period: "2026",
         title: "B.Sc. in Information Technology — Web Computing",
         place: "Islamic University of Gaza",
         description:
