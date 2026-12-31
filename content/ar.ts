@@ -85,22 +85,22 @@ export const ar: Dictionary = {
         title: "UrbanFit API",
         description:
           "منصّة تجارة إلكترونية كاملة فيها بحث عن المنتجات، سلة، دفع آمن، ولوحة تحكم لإدارة الطلبات.",
-        tags: ["Laravel", "MySQL", "Rast API", "Auth", 'Elquant'],
+        tags: ["Laravel", "MySQL", "REST API", "Auth", "Eloquent"],
         live: "https://www.urbanfit.art/User/landing",
         planet: ["#8bef77", "#0f430a"],
       },
       {
         title: "UrbanFit Store",
         description:"الواجهة الأمامية لمتجر UrbanFit الإلكتروني لبيع الملابس، مبنية باستخدام Next.js ومتصلة بواجهة برمجية (API) من Laravel.",
-        tags: ["React", "Next.js", "API", "Proxi"],
+        tags: ["React", "Next.js", "API", "Proxy"],
         live: "https://www.urbanfit.art/User/landing",
         planet: ["#40e01f", "#18680d"],
       },
       {
-        title: "Income Managment",
+        title: "Income Management",
         description:
           "برنامج لادارة المصروفات الشهرية والمشتريات والدخل  ",
-        tags: ["Laravel", "Blade", "Elquant", "Auth"],
+        tags: ["Laravel", "Blade", "Eloquent", "Auth"],
         code: "https://github.com/A7mad-2004/Expense-Management",
         planet: ["#b6f5a8", "#238f12"],
       },

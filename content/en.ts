@@ -67,7 +67,7 @@ export const en: Dictionary = {
       },
       {
         title: "Databases",
-        items: ["MaryaDB", "Nosql", "MySQL", "Redis"],
+        items: ["MariaDB", "NoSQL", "MySQL", "Redis"],
       },
       {
         title: "Tools & DevOps",
@@ -84,8 +84,8 @@ export const en: Dictionary = {
       {
         title: "UrbanFit API",
         description:
-          "A complete e-commerce platform with product search, a cart, secure checkout and an admin dashboard for managing orders.",
-        tags: ["Laravel", "MySQL", "Rast API", "Auth", "Elquant"],
+          "A complete e-commerce platform with product search, a cart,  checkout and an admin dashboard for managing orders.",
+        tags: ["Laravel", "MySQL", "REST API", "Auth", "Eloquent"],
         live: "https://www.urbanfit.art/User/landing",
         planet: ["#8bef77", "#0f430a"],
       },
@@ -93,14 +93,14 @@ export const en: Dictionary = {
         title: "UrbanFit Store",
         description:
          "The frontend for the UrbanFit e-commerce store, built with Next.js and connected to a Laravel API.",
-        tags: ["React", "Next.js", "API", "Proxi"],
+        tags: ["React", "Next.js", "API", "Proxy"],
         live: "https://www.urbanfit.art/User/landing",
         planet: ["#40e01f", "#18680d"],
       },
       {
-        title: "Income Managment",
+        title: "Income Management",
         description: "An app for managing monthly expenses, purchases and income.",
-        tags: ["Laravel", "Blade", "Elquant", "Auth"],
+        tags: ["Laravel", "Blade", "Eloquent", "Auth"],
         code: "https://github.com/A7mad-2004/Expense-Management",
         planet: ["#b6f5a8", "#238f12"],
       },
